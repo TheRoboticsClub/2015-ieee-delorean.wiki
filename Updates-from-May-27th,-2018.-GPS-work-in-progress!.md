@@ -22,9 +22,9 @@ The launch file we created runs:
 
 -Arduino node
 -Car watchdog node
--rosbridge web node
+-Rosbridge web node
 
-This allows us to have the car ready to run at start, whete it is controlled by the web browser interface or another
+This allows us to have the car ready to run at start, wheter it is controlled by the web browser interface or another
 ros controller node like ps3 controller
 
 
