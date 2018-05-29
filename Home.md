@@ -6,6 +6,6 @@ This project has seen a lot of different stages that other teams planned but nev
 
 Now, the project has evolved a lot. Now we use ROS system to manage everything. It runs all the physical drivers (ESC, servo, GPS, etc) and all the car´s intelligence (planner, sensor data, teleoperators, etc).
 
-The can be controlled in manual or autonomous mode. In the manual mode you can choose to teleoperate the car via PS3 controller, keyboard or web-based interface for touch devices.
+The car be controlled in manual or autonomous mode. In the manual mode you can choose to teleoperate the car via PS3 controller, keyboard or web-based interface for touch devices.
 
 Right now we are developing the autonomous mode.
