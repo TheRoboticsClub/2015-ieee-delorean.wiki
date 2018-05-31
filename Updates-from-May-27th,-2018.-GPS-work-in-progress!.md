@@ -52,7 +52,7 @@ This launches:
 
 * nmea_serial_driver
 * topic_tools relay
-* gps_distance_bearing``
+* gps_distance_bearing
 
 
 So, now we have this nodes about gps:
