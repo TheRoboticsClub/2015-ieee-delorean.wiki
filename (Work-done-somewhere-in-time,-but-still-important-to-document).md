@@ -6,7 +6,7 @@ sudo nano /usr/share/lightdm/lightdm.conf.d/60-lightdm-gtk-greeter.conf
 greeter-session=lightdm-gtk-greeter
 autologin-user=*username*
 
-where username is the default username. It could also be done by going to system, administration, users and groups and changing password to not ask. It is important that the user and the machine name are the same.
+where username is the default username. It could also be done by going to system, administration, users and groups and changing password to not ask. To make our life easier, the user and the machine name are the same.
 
 To set WiFi priorities, we did:
 
