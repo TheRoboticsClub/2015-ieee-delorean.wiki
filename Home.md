@@ -8,4 +8,4 @@ Now, the project has evolved a lot. Now we use ROS system to manage everything. 
 
 The car be controlled in manual or autonomous mode. In the manual mode you can choose to teleoperate the car via PS3 controller, keyboard or web-based interface for touch devices.
 
-Right now we are developing the autonomous mode.
+Right now we are developing the autonomous mode. The manual mode is already finished.
