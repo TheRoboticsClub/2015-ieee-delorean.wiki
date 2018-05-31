@@ -42,7 +42,19 @@ calculate de distance between the 2 points and the bearing in degrees. Testing i
 29, May 2018----------------------------------------------------------------------------------------------------------
 
 Today we started gps_path_planer node. This node, as it is now, takes one coordinate point from command arguments and gets the distance between that coordinate and the actual car position. Also, if the distance is less that 5 meters, it prints
-an alert on the output. So, now we have this nodes about gps:
+an alert on the output. 
+
+Also, we made a launch file for the GPS drivers. It can be run with:
+
+roslaunch nmea_navsat_driver gps_driver.launch
+
+This launches:
+
+-nmea_serial_driver
+-topic_tools relay
+-gps_distance_bearing
+
+So, now we have this nodes about gps:
 
 nmea_serial_driver <---this node it´s simply the gps serial driver. Gives fixes in /fix topic
 
