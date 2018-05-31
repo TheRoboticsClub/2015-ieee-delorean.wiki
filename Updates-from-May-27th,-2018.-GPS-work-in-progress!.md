@@ -54,6 +54,8 @@ This launches:
 -topic_tools relay
 -gps_distance_bearing
 
+
+
 So, now we have this nodes about gps:
 
 nmea_serial_driver <---this node it´s simply the gps serial driver. Gives fixes in /fix topic
