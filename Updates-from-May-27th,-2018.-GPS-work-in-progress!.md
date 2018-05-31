@@ -14,7 +14,7 @@ error. To solve this, a file must be created:
 
 the file must contain the following line:
 
-KERNEL=="ttyUSB0", MODE="0666"
+`KERNEL=="ttyUSB0", MODE="0666"`
 
 That way the launch file and all its nodes should be launched without problem at start.
 
