@@ -74,5 +74,6 @@ In order to achieve this, we have to know the maximum steering angle of the car.
 ![alt text](https://github.com/TheRoboticsClub/2015-ieee-delorean/blob/master/Project_Media/20180529_224630.jpg)
 ![alt text](https://github.com/TheRoboticsClub/2015-ieee-delorean/blob/master/Project_Media/IMG_20180529_230145_177.jpg)
 
+3, June 2018----------------------------------------------------------------------------------------------------------
 
-
+After some more development, we managed to finish a simple first version of gps_path_planner. In short, the gps path planner takes from the console arguments the gps coordinates to go to. Then, the program starts running. By calculating the distance and bearing from the car´s current position and the goal gps point, the program sends Twist messages to the watchdog in order to make the car move. For now, the throttle speed (ESC) is contant at 0.547 (Twist linear.x). The steering is calculated from the bearing. As we mentioned earlier in May 29th, the car´s maximum steering angle to one side is 26.56 degrees, so if the bearing angle is, between 0 and 26.56 degrees the car will turn to the right (we made a function to map the 26.56 degrees to the Twist angular range that goes from 0.5 to 1.0 in the case of turning right). The same goes for turning left, but in this case the angle will be a negative number. Testing is pending, so we will attempt to make the car go to a gps coordinate with no obstacle avoidance.
