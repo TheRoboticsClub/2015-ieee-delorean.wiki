@@ -83,3 +83,7 @@ The gps path planner was tested on real world scenario. The program didn´t work
 5, June 2018----------------------------------------------------------------------------------------------------------
 
 For a correct steering angle and navigation, we discovered that it is MANDATORY to have a reference of which way the car is looking (orientation, compass if you will) so we made a new node named compass.py . It takes difference between fixes to get an orientation in degrees. This gives degrees from North. Testing is pending.
+
+19, July 2018----------------------------------------------------------------------------------------------------------
+
+We discovered that the vehicle speed is too low, this means that our compass information will be very poor accuracy. We will wait to the IMU for that to happen. We will update GPS code when we have good compass information.
