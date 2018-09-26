@@ -15,5 +15,7 @@ Hi! If you are it's because you are tired your usb ports change each time you st
 6. Because we changed the port's names, we needed to update the launch file and make a new request to the system:
 
 `sudo systemctl daemon-reload && sudo systemctl stop car`
+
 `rosrun robot_upstart install car_drivers/launch/car_drivers.launch`
+
 `sudo systemctl daemon-reload && sudo systemctl start car`
