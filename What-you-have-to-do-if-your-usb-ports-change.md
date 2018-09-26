@@ -11,3 +11,9 @@ Hi! If you are it's because you are tired your usb ports change each time you st
 4. Reload the rules with `udevadm control --reload-rules`
 
 5. Shut down and boot your raspberry, you can check if all is done with `ls /dev/theNameYouWant`
+
+6. Because we changed the port's names, we needed to update the launch file and make a new request to the system:
+
+`sudo systemctl daemon-reload && sudo systemctl stop car`
+`rosrun robot_upstart install car_drivers/launch/car_drivers.launch`
+`sudo systemctl daemon-reload && sudo systemctl start car`
