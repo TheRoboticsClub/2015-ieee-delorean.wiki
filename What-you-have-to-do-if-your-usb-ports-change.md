@@ -1,4 +1,4 @@
-Hi! If you are it's because you are tired your usb ports change each time you start the car, we've found the solution:
+Hi! If you are here it's because you are tired of your usb ports changing each time you start the car, we've found the solution:
 
 1. Execute `lsusb` to list the devices you have connected
    You will obtain something like: `Bus 006 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
