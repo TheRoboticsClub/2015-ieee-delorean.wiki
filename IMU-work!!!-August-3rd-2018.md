@@ -34,6 +34,7 @@ After a day of experimenting with the navigation node, we discovered that the re
 [Arduino Post](https://forum.arduino.cc/index.php?topic=265541.0)
 
 In short, there is 2 sketches for the calibration and 1 for the test. We also needed a program called Magneto.
+[Magneto](https://sites.google.com/site/sailboatinstruments1/home)
 
 The procedure works like this:
 1-Upload the calibration_1.ino sketch, open serial monitor and move the sensor for a few minutes, in all directions.
