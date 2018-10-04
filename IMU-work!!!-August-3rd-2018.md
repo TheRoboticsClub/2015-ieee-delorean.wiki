@@ -28,7 +28,7 @@ October 1st, 2018---------------------------------------------------------------
 
 The navigation node is still under development. Today, it was the first time that we tested the node. After fixing some syntax errors in the node, we plugged in an Arduino Uno with the 9dof IMU. With the orientation information from the IMU (compass) sensor and the information from the GPS sensor, we tried to see if the car would calculate the distance and steering angle correctly. We discovered that this didn't happen because the information from the compass was incorrect. Interestingly, when we took the sensor and put it away from all the other electronics, the readings were correct. Because of this, we deduced that some kind of electromagnetic interferences were happening. This is due to the proximity of the sensor to other sensors like the GPS, the Raspberry Pi, the dc to dc converters that have large coils, etc. All of this generate electromagnetic interferences that mess up with the magnetic sensor. To solve this, we need to mount the sensor far away from the other electronics. We thought about using the old Raspberry pi camera mount, as we are not using it right now.
 
-October 4th, 2018--------------------------------------------------------------------------------------------------------
+October 4th, 2018. Compass calibration!--------------------------------------------------------------------------------------------------------
 
 After a day of experimenting with the navigation node, we discovered that the readings from the lsm303dhlc sensor (compass) were not very precise. Sometimes, the drift between a real compass and the sensor was up to 30 degrees in some cases. This made the navigation impossible. The car actually went well, it steered and tried to reach the point it wanted to reach, but obviously it couldn't because the point it was trying to reach wasn't correct. After some research, we discovered how we could calibrate the values from the sensor, thanks to this post in the Arduino Forums:
 [Arduino Post](https://forum.arduino.cc/index.php?topic=265541.0)
@@ -43,10 +43,46 @@ Open Magneto and in the first box, type the total field number in nanoteslas. Yo
 Then, browse and select the txt file you created with the open button. Click calibrate and you should see 2 areas: combined bias and correction for combined scale misalignments.
 2-Upload the calibration_2.ino sketch. In the sketch, you will see a piece of code like this:
 
-`Xm_off = compass.m.x*(100000.0/1100.0) - 480.114283; //X-axis combined bias (Non calibrated data - bias)`
+`Xm_off = compass.m.x*(100000.0/1100.0) - 480.114283; //X-axis combined bias`
+
 `Ym_off = compass.m.y*(100000.0/1100.0) + 21897.416021; //Y-axis combined bias (Default: substracting bias)`
+
+`Zm_off = compass.m.z*(100000.0/980.0 ) - 441.391554; //Z-axis combined bias`
+
+This is an example. You have to replace the 3 values at the right side with your own values obtained with magneto.
+
+In this 3 lines, the values are by default substracted. So, if you have a positive x bias, it would end up like
+- 480.114283. If you have negative bias, it should be like this + 21897.416021 (substitute the values with your values obtained with magneto).
+
+`Xm_cal =  0.004133*Xm_off + 0.000018*Ym_off + 0.000006*Zm_off; //X-axis correction for combined scale factors (Default: positive factors)`
+
+`Ym_cal =  0.000018*Xm_off + 0.004180*Ym_off  -0.000107*Zm_off; //Y-axis correction for combined scale factors`
+
+`Zm_cal = 0.000006*Xm_off - 0.000107*Ym_off + 0.004599*Zm_off; //Z-axis correction for combined scale factors`
+
+Same as before. Replace the 0.0... values with your own values obtained with magneto.
+
+In this 3 lines, the default values are positive, so if you have negative values, replace the corresponding sign with - instead of +.
+
+After you do this, save the sketch, upload the code to your Arduino and open serial monitor. Move Around the sensor like you did before and disconnect the Arduino. Copy the values to another txt file, open Magneto, put the total field value, and this time load the new txt file and click calibrate. This time, the 3 bias should be less than before (ideal is 0). Sometimes, if you follow this procedure you will get better or worse calibration results. Try a few time until you get nice values.
+
+3-Once you do 1 and 2, open the calibrated_compass.ino sketch and change the calibration values with your own values, like this:
+
+`...`
+
+`// Magnetometer calibration`
+
+`Xm_off = compass.m.x*(100000.0/1100.0) - 480.114283; //X-axis combined bias (Non calibrated data - bias)`
+
+`Ym_off = compass.m.y*(100000.0/1100.0) + 21897.416021; //Y-axis combined bias (Default: substracting bias)`
+
 `Zm_off = compass.m.z*(100000.0/980.0 ) - 441.391554; //Z-axis combined bias`
 
 `Xm_cal =  0.004133*Xm_off + 0.000018*Ym_off + 0.000006*Zm_off; //X-axis correction for combined scale factors (Default: positive factors)`
+
 `Ym_cal =  0.000018*Xm_off + 0.004180*Ym_off  -0.000107*Zm_off; //Y-axis correction for combined scale factors`
-`Zm_cal = 0.000006*Xm_off - 0.000107*Ym_off + 0.004599*Zm_off; //Z-axis correction for combined scale factors`
+
+`Zm_cal =  0.000006*Xm_off - 0.000107*Ym_off + 0.004599*Zm_off; //Z-axis correction for combined scale factors`
+`...`
+
+Upload the code and open serial monitor. If you see the heading value, and compare it with a real compass, you should see accurate results. We managed to get 2 or 3 degrees error, which is pretty nice.
