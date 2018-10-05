@@ -55,7 +55,7 @@ Then, browse and select the txt file you created with the open button. Click cal
 This is an example. You have to replace the 3 values at the right side with your own values obtained with magneto.
 
 In this 3 lines, the values are by default substracted. So, if you have a positive x bias, it would end up like
-- 480.114283. If you have negative bias, it should be like this + 21897.416021 (substitute the values with your values obtained with magneto).
+(- 480.114283). If you have negative bias, it should be like this + 21897.416021 (substitute the values with your values obtained with magneto).
 
 `Xm_cal =  0.004133*Xm_off + 0.000018*Ym_off + 0.000006*Zm_off; //X-axis correction for combined scale factors (Default: positive factors)`
 
