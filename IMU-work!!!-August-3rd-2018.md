@@ -37,11 +37,13 @@ In short, there is 2 sketches for the calibration and 1 for the test. We also ne
 [Magneto](https://sites.google.com/site/sailboatinstruments1/home)
 
 The procedure works like this:
+
 1-Upload the calibration_1.ino sketch, open serial monitor and move the sensor for a few minutes, in all directions.
 After a while, disconnect the Arduino and copy all the values from the serial monitor and paste them in a txt file.
 Open Magneto and in the first box, type the total field number in nanoteslas. You Can get this value from here:
 [Total field value](https://www.ngdc.noaa.gov/geomag-web/#igrfwmm)
 Then, browse and select the txt file you created with the open button. Click calibrate and you should see 2 areas: combined bias and correction for combined scale misalignments.
+
 2-Upload the calibration_2.ino sketch. In the sketch, you will see a piece of code like this:
 
 `Xm_off = compass.m.x*(100000.0/1100.0) - 480.114283; //X-axis combined bias`
