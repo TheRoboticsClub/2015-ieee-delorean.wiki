@@ -89,3 +89,8 @@ After you do this, save the sketch, upload the code to your Arduino and open ser
 `...`
 
 Upload the code and open serial monitor. If you see the heading value, and compare it with a real compass, you should see accurate results. We managed to get 2 or 3 degrees error, which is pretty nice.
+
+
+18, October 2018---------------------------------------------------------------------------------------------------------
+
+Firsts tests of navigation node were successful and the IMU magnetometer's accuracy was good enough. We still have to calibrate the accelerometer to have a truly compensated compass. Not a priority for now.
