@@ -87,3 +87,7 @@ For a correct steering angle and navigation, we discovered that it is MANDATORY 
 19, July 2018----------------------------------------------------------------------------------------------------------
 
 We discovered that the vehicle speed is too low, this means that our compass information will be very poor accuracy. We will wait to the IMU for that to happen. We will update GPS code when we have good compass information.
+
+18, October 2018-------------------------------------------------------------------------------------------------------
+
+Firsts tests of GPS navigation were successful, GPS accuracy was good enough, so for now we will not investigate any further on the GPS subject.
