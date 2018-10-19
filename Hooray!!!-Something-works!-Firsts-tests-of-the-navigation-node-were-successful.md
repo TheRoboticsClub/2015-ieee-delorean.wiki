@@ -5,3 +5,5 @@ We gave the node the goal coordinates and the car just went there, correcting it
 Having said that, there is a lot more to do from now on. We want to make the car go through a series of waypoints, as it would make the navigation precision better. Our data combination can give us okay precision for short distances, like 50, 60 meters, but it sure will drift if we tell the car just to go to a far location. When we have all of this made better and the way we want it to be, we will move on to obstacle detection and avoidance, which probably will be one of the final stages of the project. Here is a video to show how the car returns to the home position.
 
 [GPS navigation test video](https://www.youtube.com/watch?v=GNcCha_6Mv4)
+
+![Car Current State Image](https://github.com/TheRoboticsClub/2015-ieee-delorean/blob/master/Project_Media/20181019_094615.jpg)
