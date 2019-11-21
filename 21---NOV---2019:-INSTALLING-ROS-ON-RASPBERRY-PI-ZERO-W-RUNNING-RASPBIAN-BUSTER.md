@@ -57,3 +57,7 @@
 `cd ~/ros_catkin_ws`
 
 `rosdep install -y --from-paths src --ignore-src --rosdistro kinetic -r --os=debian:buster`
+
+`source /opt/ros/kinetic/setup.bash`
+
+`echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc`
