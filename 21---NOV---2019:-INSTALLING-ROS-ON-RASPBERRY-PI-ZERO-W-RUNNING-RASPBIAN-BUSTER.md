@@ -22,6 +22,10 @@
 
 `rosinstall_generator desktop --rosdistro kinetic --deps --wet-only --exclude collada_parser collada_urdf --tar > kinetic-desktop-wet.rosinstall`
 
+`cd ~/ros_catkin_ws`
+
+`rosdep install -y --from-paths src --ignore-src --rosdistro kinetic -r --os=debian:buster`
+
 `sudo apt remove libboost1.67-dev`
 
 `sudo apt autoremove`
