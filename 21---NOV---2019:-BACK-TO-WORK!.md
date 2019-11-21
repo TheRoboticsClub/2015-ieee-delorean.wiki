@@ -5,4 +5,6 @@ Raspberry Pi 3 with ubuntu mate won't work properly with HDMI to DVI converters,
 edit config.txt in /boot/:
 
 hdmi_force_hotplug = 1
+
+
 hdmi_drive=1
