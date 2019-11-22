@@ -15,3 +15,15 @@
 `EOF`
 
 `source ~/.bashrc`
+
+cd
+
+mkdir go
+
+cd go
+
+mkdir src
+
+mkdir pkg
+
+mkdir bin
