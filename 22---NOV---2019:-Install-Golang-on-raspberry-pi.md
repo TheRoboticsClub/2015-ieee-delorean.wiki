@@ -16,14 +16,14 @@
 
 `source ~/.bashrc`
 
-cd
+`cd`
 
-mkdir go
+`mkdir go`
 
-cd go
+`cd go`
 
-mkdir src
+`mkdir src`
 
-mkdir pkg
+`mkdir pkg`
 
-mkdir bin
+`mkdir bin`
